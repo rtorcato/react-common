@@ -14,6 +14,7 @@ minimumReleaseAgeExclude:
   - "@rtorcato/js-common"
   - "@rtorcato/repo-tooling"
   - "@rtorcato/shared-docs@1.15.1"
+  - "@rtorcato/shared-docs@1.20.0"
 
 # Don't re-verify node_modules on every script run — the check costs a
 # second per invocation and CI installs with --frozen-lockfile anyway.
