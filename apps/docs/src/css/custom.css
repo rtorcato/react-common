@@ -7,8 +7,10 @@
  * Change --su-accent* below to reskin.
  */
 
-/* ---------- Fonts ---------- */
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap");
+/* Shared tokens and component styling come from shared-docs (_jt-tokens.css,
+   theme.css). The rules below keep only this site's own teal accent and surfaces. */
+@import "./_jt-tokens.css";
+@import "./theme.css";
 
 /* ---------- Light (default) ---------- */
 :root {
@@ -54,6 +56,11 @@
 	--su-accent-soft: rgba(20, 184, 166, 0.12);
 	--su-accent-border: rgba(20, 184, 166, 0.45);
 	--su-shadow: 0 22px 50px -26px rgba(20, 28, 44, 0.3);
+
+	/* Shared-docs tokens, pointed at this site's own values. */
+	--jt-accent: #0f766e;
+	--jt-code-bg: #f3f6f9;
+	--jt-surface2: #f3f6f9;
 }
 
 /* ---------- Dark ---------- */
@@ -94,6 +101,11 @@ html[data-theme="dark"] {
 	--su-accent-soft: rgba(45, 212, 191, 0.12);
 	--su-accent-border: rgba(45, 212, 191, 0.34);
 	--su-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.75);
+
+	--jt-accent: #2dd4bf;
+	--jt-on-accent: #0a0e16;
+	--jt-code-bg: #0c111b;
+	--jt-surface2: #0d131d;
 }
 
 /* ---------- Navbar ---------- */

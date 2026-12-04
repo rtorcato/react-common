@@ -1,6 +1,13 @@
+import { readFileSync } from 'node:fs'
 import type * as Preset from '@docusaurus/preset-classic'
 import type { Config } from '@docusaurus/types'
-import { footerCopyright, projectFamilyItems } from '@rtorcato/shared-docs'
+import {
+	footerAbout,
+	footerCopyright,
+	projectFamilyItems,
+	versionChip,
+} from '@rtorcato/shared-docs'
+import { fetchMonthlyDownloads } from '@rtorcato/shared-docs/npm'
 import { themes as prismThemes } from 'prism-react-renderer'
 
 // The @rtorcato open-source family — single source of truth in @rtorcato/shared-docs.
@@ -9,16 +16,31 @@ import { themes as prismThemes } from 'prism-react-renderer'
 const GITHUB_PROFILE = 'https://github.com/rtorcato'
 const PROJECT_FAMILY = projectFamilyItems()
 
-const config: Config = {
+// The published @rtorcato/shadcn-ui version, for the navbar chip and the intro's meta pills.
+const { version: PACKAGE_VERSION } = JSON.parse(
+	readFileSync(new URL('../../packages/shadcn-ui/package.json', import.meta.url), 'utf8')
+) as { version: string }
+
+// The html-valued helpers (version chip, footer about) bypass Docusaurus's link
+// rewriting, so they need the base URL spelled out.
+const BASE_URL = '/react-common/'
+
+const config = async (): Promise<Config> => ({
 	title: 'react-common',
 	tagline: 'A React component library built on shadcn/ui, Radix UI, and Tailwind CSS v4.',
 	favicon: 'img/favicon.svg',
 
 	url: 'https://docs.torcato.dev',
-	baseUrl: '/react-common/',
+	baseUrl: BASE_URL,
 
 	organizationName: 'rtorcato',
 	projectName: 'react-common',
+
+	// Build-time npm figure for the intro's downloads pill; null (pill hidden) on any failure.
+	customFields: {
+		version: PACKAGE_VERSION,
+		downloads: await fetchMonthlyDownloads('@rtorcato/shadcn-ui'),
+	},
 
 	onBrokenLinks: 'warn',
 
@@ -57,6 +79,7 @@ const config: Config = {
 					sidebarPath: './sidebars.ts',
 					// Docs live under /docs so the marketing landing (src/pages/index.tsx) owns '/'.
 					routeBasePath: '/docs',
+					showLastUpdateTime: true,
 					editUrl: 'https://github.com/rtorcato/react-common/edit/main/apps/docs/',
 				},
 				blog: false,
@@ -135,11 +158,17 @@ const config: Config = {
 			},
 			items: [
 				{ to: '/docs', position: 'left', label: 'Docs' },
+				{ to: '/docs/hooks', position: 'left', label: 'Hooks' },
 				{
 					type: 'dropdown',
 					label: 'Projects',
 					position: 'left',
 					items: [{ label: 'All on GitHub →', href: GITHUB_PROFILE }, ...PROJECT_FAMILY],
+				},
+				{
+					type: 'html',
+					position: 'right',
+					value: versionChip(PACKAGE_VERSION, `${BASE_URL}docs/changelog`),
 				},
 				{
 					// Built into the docs site by the `build` script (apps/docs/package.json).
@@ -163,6 +192,19 @@ const config: Config = {
 			style: 'dark',
 			links: [
 				{
+					className: 'jt-footer-about',
+					items: [
+						{
+							html: footerAbout({
+								name: 'react-common',
+								description:
+									'A React component library built on shadcn/ui, Radix UI, and Tailwind CSS v4.',
+								logo: `${BASE_URL}img/logo-dark.svg`,
+							}),
+						},
+					],
+				},
+				{
 					title: 'Documentation',
 					items: [
 						{ label: 'Getting started', to: '/docs/getting-started' },
@@ -185,6 +227,7 @@ const config: Config = {
 				},
 				{
 					title: 'Projects',
+					className: 'jt-footer-projects',
 					items: PROJECT_FAMILY,
 				},
 			],
@@ -196,6 +239,6 @@ const config: Config = {
 			additionalLanguages: ['bash', 'json', 'typescript', 'tsx'],
 		},
 	} satisfies Preset.ThemeConfig,
-}
+})
 
 export default config
