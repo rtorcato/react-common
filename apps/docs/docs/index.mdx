@@ -5,22 +5,25 @@ sidebar_position: 0
 slug: /
 ---
 
+import SitePills from '@site/src/components/SitePills'
+import FeatureGrid, { FeatureCard } from '@rtorcato/shared-docs/components/FeatureGrid'
+import NextSteps from '@rtorcato/shared-docs/components/NextSteps'
+
 # react-common
 
-[![CI](https://github.com/rtorcato/react-common/actions/workflows/ci.yml/badge.svg)](https://github.com/rtorcato/react-common/actions/workflows/ci.yml)
-[![@rtorcato/shadcn-ui](https://img.shields.io/npm/v/@rtorcato/shadcn-ui?label=%40rtorcato%2Fshadcn-ui)](https://www.npmjs.com/package/@rtorcato/shadcn-ui)
-[![@rtorcato/react-common](https://img.shields.io/npm/v/@rtorcato/react-common?label=%40rtorcato%2Freact-common)](https://www.npmjs.com/package/@rtorcato/react-common)
-[![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg)](https://opensource.org/licenses/ISC)
-
 **react-common** is the `@rtorcato` React monorepo. It publishes two packages to
-the public npm registry:
+the public npm registry. The pills below show `@rtorcato/shadcn-ui`.
 
-- [`@rtorcato/shadcn-ui`](https://www.npmjs.com/package/@rtorcato/shadcn-ui) —
-  a React 19 component library built on shadcn/ui, Radix UI, TypeScript, and
-  Tailwind CSS v4.
-- [`@rtorcato/react-common`](https://www.npmjs.com/package/@rtorcato/react-common) —
-  the foundation package: headless React hooks plus the `cn` utility and
-  `ThemeProvider`, with zero UI dependencies.
+<SitePills />
+
+<FeatureGrid>
+  <FeatureCard icon="layers" title="@rtorcato/shadcn-ui">
+    A React 19 component library built on shadcn/ui, Radix UI, TypeScript, and Tailwind CSS v4.
+  </FeatureCard>
+  <FeatureCard icon="zap" title="@rtorcato/react-common">
+    The foundation package: headless React hooks plus the `cn` utility and `ThemeProvider`, with zero UI dependencies.
+  </FeatureCard>
+</FeatureGrid>
 
 :::info Docs are under construction
 This site is being built out — track progress in the
@@ -29,7 +32,7 @@ This site is being built out — track progress in the
 
 ## Install
 
-```bash
+```bash title="terminal"
 pnpm add @rtorcato/shadcn-ui
 # or: npm install @rtorcato/shadcn-ui
 ```
@@ -37,9 +40,6 @@ pnpm add @rtorcato/shadcn-ui
 Needs Node.js 24+ and React `^19.2.8`. See
 [Install](./getting-started#install) for both packages and the full
 requirements.
-
-New here? Start with [Getting started](./getting-started), then
-[Tailwind setup](./tailwind-setup) and [Theming](./theming).
 
 ## Use with AI
 
@@ -60,3 +60,11 @@ Install the self-hosted skill in a Claude Code session:
 Point the tool at [`AGENTS.md`](https://github.com/rtorcato/react-common/blob/main/AGENTS.md)
 at the repo root — it carries the same rules in the cross-tool convention many
 agents read automatically.
+
+<NextSteps
+  items={[
+    { to: '/docs/getting-started', title: 'Getting started', description: 'Install both packages and import your first component and hook.', icon: 'terminal' },
+    { to: '/docs/tailwind-setup', title: 'Tailwind setup', description: 'Wire styles.css into Tailwind CSS v4.', icon: 'code' },
+    { to: '/docs/theming', title: 'Theming', description: 'Tokens, dark mode and ThemeProvider.', icon: 'book' },
+  ]}
+/>
