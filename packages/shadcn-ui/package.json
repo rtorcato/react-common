@@ -7,7 +7,11 @@
 	"keywords": [
 		"react",
 		"component",
-		"typescript"
+		"typescript",
+		"claude-code",
+		"claude-code-plugin",
+		"claude-skills",
+		"agent-skills"
 	],
 	"license": "ISC",
 	"engines": {
