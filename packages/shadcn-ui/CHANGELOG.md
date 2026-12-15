@@ -1,5 +1,13 @@
 # [1.4.0](https://github.com/rtorcato/shadcn-ui/compare/v1.3.0...v1.4.0) (2026-07-04)
 
+## 2.0.1
+
+### Patch Changes
+
+- f5b23ca: Add the `claude-code`, `claude-code-plugin`, `claude-skills` and `agent-skills` npm keywords so the packages show up in npm search for agent skills.
+- Updated dependencies [f5b23ca]
+  - @rtorcato/react-common@1.0.1
+
 ## 2.0.0
 
 ### Major Changes

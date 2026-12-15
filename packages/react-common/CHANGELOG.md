@@ -1,5 +1,11 @@
 # @rtorcato/react-common
 
+## 1.0.1
+
+### Patch Changes
+
+- f5b23ca: Add the `claude-code`, `claude-code-plugin`, `claude-skills` and `agent-skills` npm keywords so the packages show up in npm search for agent skills.
+
 ## 1.0.0
 
 ### Major Changes
