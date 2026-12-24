@@ -18,3 +18,9 @@ minimumReleaseAgeExclude:
 # Don't re-verify node_modules on every script run — the check costs a
 # second per invocation and CI installs with --frozen-lockfile anyway.
 verifyDepsBeforeRun: false
+
+# Docusaurus toolchain parents pin vulnerable majors of these transitives (Dependabot alerts).
+overrides:
+  tinypool: ">=2.1.2"
+  websocket-driver: ">=0.8.3"
+  serialize-javascript: ">=7.0.5"
