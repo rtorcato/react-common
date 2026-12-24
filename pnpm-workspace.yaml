@@ -24,3 +24,20 @@ overrides:
   tinypool: ">=2.1.2"
   websocket-driver: ">=0.8.3"
   serialize-javascript: ">=7.0.5"
+  # No release inside the parent's range is patched (#321). Docs tooling only:
+  # sockjs asks for uuid 8, typedoc for minimatch 10, and cheerio and css-select
+  # for older css-what, parse5 and domutils majors.
+  uuid@<11.1.1: ^11.1.1
+  minimatch@>=7.0.0 <11.0.8: ^11.0.8
+  css-what@<8.1.0: ^8.1.0
+  parse5@>=7.0.0 <8.1.1: ^8.1.1
+  # domutils 4 stopped re-exporting domhandler's helpers, which cheerio-select
+  # and css-select still call; the patch puts them back. Pinned so the patch and
+  # the package move together.
+  domutils: '4.1.2'
+
+patchedDependencies:
+  domutils@4.1.2: patches/domutils@4.1.2.patch
+  # minimatch 11 made `matchOne` private, which typedoc still calls; the patch
+  # uses the public partial match instead. Drop it once typedoc takes minimatch 11.
+  typedoc@^0.28.20: patches/typedoc@0.28.20.patch
