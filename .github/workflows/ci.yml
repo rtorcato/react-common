@@ -11,6 +11,10 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Least privilege: no job here writes. A job that needs more sets its own.
+permissions:
+  contents: read
+
 jobs:
   check-skip:
     runs-on: ubuntu-latest
@@ -184,8 +188,8 @@ jobs:
       - run: pnpm exec repo-tooling doctor
 
   # The single required check. Branch protection requires only `ci`, so adding a job or
-  # changing the Node matrix never touches protection again. Skipped jobs pass; a failed
-  # or cancelled one fails the gate.
+  # changing the Node matrix never touches protection again. Only success or skipped passes:
+  # anything else fails the gate, including a job that never got a runner (`abandoned`).
   ci:
     runs-on: ubuntu-latest
     needs: [check-skip, lint, typecheck, commitlint, changeset, test, build, docs-build, doctor]
@@ -197,4 +201,6 @@ jobs:
           RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
           echo "$RESULTS"
-          [[ " $RESULTS " != *" failure "* && " $RESULTS " != *" cancelled "* ]]
+          for result in $RESULTS; do
+            [[ $result == success || $result == skipped ]] || exit 1
+          done
