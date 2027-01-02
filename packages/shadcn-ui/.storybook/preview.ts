@@ -24,11 +24,14 @@ const preview: Preview = {
 			],
 		},
 	},
+	initialGlobals: {
+		mode: 'light',
+		radius: '0.5rem',
+	},
 	globalTypes: {
 		mode: {
 			name: 'Mode',
 			description: 'Light or dark',
-			defaultValue: 'light',
 			toolbar: {
 				icon: 'circlehollow',
 				items: [
@@ -40,7 +43,6 @@ const preview: Preview = {
 		radius: {
 			name: 'Radius',
 			description: 'Border radius',
-			defaultValue: '0.5rem',
 			toolbar: {
 				icon: 'circle',
 				items: [
@@ -68,9 +70,8 @@ const preview: Preview = {
 		}),
 		(Story, context) => {
 			if (typeof document !== 'undefined') {
-				const mode = context.globals.mode as string
+				const { mode, radius } = context.globals
 				document.documentElement.classList.toggle('dark', mode === 'dark')
-				const radius = context.globals.radius as string | undefined
 				if (radius) document.documentElement.style.setProperty('--radius', radius)
 			}
 			return Story()
