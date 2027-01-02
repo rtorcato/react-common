@@ -7,7 +7,6 @@ const config: StorybookConfig = {
 	addons: ['@storybook/addon-a11y', '@storybook/addon-themes'],
 	typescript: {
 		check: false,
-		reactDocgen: 'react-docgen-typescript',
 	},
 	async viteFinal(viteConfig, { configType }) {
 		viteConfig.resolve ??= {}
